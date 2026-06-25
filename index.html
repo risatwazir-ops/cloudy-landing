@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudy — Landing Pages That Convert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep:     #082016;
+      --mid:      #0f3424;
+      --canopy:   #175c3a;
+      --blue:     #2e7da8;
+      --blue-lt:  #5aadd4;
+      --sky:      #b8ddf0;
+      --white:    #eaf5fb;
+      --gold:     #d4a843;
+      --gold-lt:  #f0c85a;
+      --muted:    #5e9c7e;
+      --body:     #b8d4c8;
+      --wa:       #25D366;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--deep);
+      color: var(--body);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 5vw;
+      background: rgba(8, 32, 22, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(46,125,168,0.14);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; color: var(--white); letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--blue-lt); }
+    .nav-wa {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--wa); color: #fff;
+      text-decoration: none; padding: 0.5rem 1.2rem;
+      border-radius: 3px; font-size: 0.85rem; font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-wa:hover { background: #1fba59; transform: translateY(-1px); }
+    .nav-wa svg { width: 16px; height: 16px; fill: #fff; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 9rem 5vw 5rem;
+      position: relative; overflow: hidden;
+    }
+    /* gradient glow behind text */
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 65%; height: 100%;
+      background: radial-gradient(ellipse at 70% 40%, rgba(46,125,168,0.13) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* animated fog rings */
+    .rings {
+      position: absolute; top: 50%; right: 5%;
+      transform: translateY(-50%);
+      pointer-events: none; z-index: 0;
+    }
+    .rings span {
+      display: block; border-radius: 50%;
+      border: 1px solid rgba(46,125,168,0.2);
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      animation: pulse 9s ease-in-out infinite;
+    }
+    .rings span:nth-child(1){ width:220px; height:220px; animation-delay:0s; }
+    .rings span:nth-child(2){ width:380px; height:380px; animation-delay:1.5s; border-color:rgba(46,125,168,0.13); }
+    .rings span:nth-child(3){ width:560px; height:560px; animation-delay:3s; border-color:rgba(46,125,168,0.07); }
+    .rings span:nth-child(4){ width:760px; height:760px; animation-delay:4.5s; border-color:rgba(46,125,168,0.04); }
+    @keyframes pulse {
+      0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+      50%{ transform:translate(-50%,-50%) scale(1.05); opacity:0.55; }
+    }
+    .hero-eyebrow {
+      font-family:'DM Mono',monospace; font-size:0.7rem;
+      letter-spacing:0.2em; text-transform:uppercase;
+      color:var(--blue-lt); margin-bottom:1.4rem; position:relative; z-index:1;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2.6rem, 5.8vw, 5.2rem);
+      line-height:1.07; color:var(--white);
+      max-width:13ch; margin-bottom:1.5rem;
+      position:relative; z-index:1;
+    }
+    .hero h1 em { font-style:italic; color:var(--sky); }
+    .hero-sub {
+      font-size:1rem; font-weight:300; line-height:1.75;
+      max-width:46ch; color:var(--muted);
+      margin-bottom:2.5rem; position:relative; z-index:1;
+    }
+    .hero-sub strong { color:var(--body); font-weight:500; }
+    .hero-cta {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      background:var(--wa); color:#fff;
+      text-decoration:none; padding:1rem 2.2rem;
+      font-size:1rem; font-weight:500; border-radius:3px;
+      box-shadow: 0 4px 28px rgba(37,211,102,0.3);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      position:relative; z-index:1;
+    }
+    .hero-cta:hover { background:#1fba59; transform:translateY(-2px); box-shadow:0 8px 36px rgba(37,211,102,0.4); }
+    .hero-cta svg { width:20px; height:20px; fill:#fff; }
+    .hero-nudge {
+      margin-top:1rem; font-size:0.78rem; color:var(--muted);
+      position:relative; z-index:1;
+    }
+
+    /* TRUST STRIP */
+    .trust {
+      background:var(--mid);
+      border-top:1px solid rgba(46,125,168,0.14);
+      border-bottom:1px solid rgba(46,125,168,0.14);
+      padding:2rem 5vw;
+      display:flex; gap:2.5rem; flex-wrap:wrap; justify-content:center;
+    }
+    .trust-item { text-align:center; }
+    .trust-num {
+      font-family:'Playfair Display',serif;
+      font-size:2.2rem; color:var(--white); line-height:1;
+    }
+    .trust-label {
+      font-size:0.72rem; letter-spacing:0.1em;
+      text-transform:uppercase; color:var(--muted); margin-top:0.3rem;
+    }
+
+    /* SECTIONS */
+    .sec { padding:5.5rem 5vw; }
+    .sec-alt { background:var(--mid); }
+    .eyebrow {
+      font-family:'DM Mono',monospace; font-size:0.68rem;
+      letter-spacing:0.2em; text-transform:uppercase;
+      color:var(--blue-lt); margin-bottom:0.9rem;
+    }
+    .sec-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1.7rem,3.2vw,2.6rem);
+      color:var(--white); line-height:1.18;
+      max-width:20ch; margin-bottom:1rem;
+    }
+    .sec-body {
+      font-size:0.95rem; font-weight:300; line-height:1.8;
+      color:var(--muted); max-width:50ch;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:1.5rem; margin-top:3rem;
+    }
+    .step {
+      padding:1.75rem;
+      border:1px solid rgba(46,125,168,0.16); border-radius:4px;
+      transition:border-color 0.25s, transform 0.2s;
+    }
+    .step:hover { border-color:var(--blue); transform:translateY(-3px); }
+    .step-n {
+      font-family:'DM Mono',monospace; font-size:0.68rem;
+      color:var(--blue-lt); letter-spacing:0.14em; margin-bottom:1rem;
+    }
+    .step h3 {
+      font-family:'Playfair Display',serif;
+      font-size:1.1rem; color:var(--white); margin-bottom:0.6rem;
+    }
+    .step p { font-size:0.875rem; font-weight:300; line-height:1.7; color:var(--muted); }
+
+    /* FEATURES */
+    .feat-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:1px; background:rgba(46,125,168,0.1);
+      border:1px solid rgba(46,125,168,0.1);
+      margin-top:3rem;
+    }
+    .feat {
+      background:var(--deep); padding:2rem;
+      transition:background 0.2s;
+    }
+    .feat:hover { background:var(--mid); }
+    .feat-ico { font-size:1.5rem; margin-bottom:0.9rem; display:block; }
+    .feat h3 {
+      font-family:'Playfair Display',serif;
+      font-size:1.05rem; color:var(--white); margin-bottom:0.5rem;
+    }
+    .feat p { font-size:0.85rem; font-weight:300; line-height:1.75; color:var(--muted); }
+
+    /* TESTIMONIALS */
+    .testi-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:1.25rem; margin-top:3rem;
+    }
+    .testi {
+      padding:1.75rem;
+      border-left:2px solid var(--blue);
+      background:rgba(8,32,22,0.7);
+    }
+    .testi-q {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size:0.97rem; color:var(--sky); line-height:1.72; margin-bottom:1rem;
+    }
+    .testi-who { font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+
+    /* PRICING */
+    .price-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1.25rem; margin-top:3rem;
+    }
+    .plan {
+      padding:2.25rem 1.75rem;
+      border:1px solid rgba(46,125,168,0.2); border-radius:4px;
+      position:relative; display:flex; flex-direction:column;
+    }
+    .plan.hot {
+      border-color:var(--blue);
+      background:rgba(46,125,168,0.06);
+    }
+    .plan-badge {
+      position:absolute; top:-0.55rem; left:1.25rem;
+      background:var(--blue); color:#fff;
+      font-family:'DM Mono',monospace; font-size:0.62rem;
+      letter-spacing:0.12em; text-transform:uppercase;
+      padding:0.18rem 0.7rem; border-radius:2px;
+    }
+    .plan-name {
+      font-family:'DM Mono',monospace; font-size:0.68rem;
+      letter-spacing:0.16em; text-transform:uppercase;
+      color:var(--blue-lt); margin-bottom:0.7rem;
+    }
+    .plan-price {
+      font-family:'Playfair Display',serif;
+      font-size:2.5rem; color:var(--white); line-height:1;
+    }
+    .plan-price sup { font-size:1.1rem; vertical-align:super; }
+    .plan-was {
+      font-size:0.78rem; color:var(--muted);
+      text-decoration:line-through; margin-left:0.5rem;
+    }
+    .plan-desc {
+      font-size:0.83rem; font-weight:300;
+      color:var(--muted); margin:0.7rem 0 1.25rem; line-height:1.6;
+    }
+    .plan-list {
+      list-style:none; margin-bottom:1.75rem; flex:1;
+    }
+    .plan-list li {
+      font-size:0.855rem; font-weight:300;
+      color:var(--body); padding:0.4rem 0;
+      border-bottom:1px solid rgba(46,125,168,0.1);
+      display:flex; align-items:center; gap:0.5rem;
+    }
+    .plan-list li::before { content:'→'; color:var(--blue-lt); font-size:0.72rem; }
+    .btn-wa {
+      display:flex; align-items:center; justify-content:center; gap:0.5rem;
+      background:var(--wa); color:#fff;
+      text-decoration:none; padding:0.8rem 1.5rem;
+      font-size:0.875rem; font-weight:500; border-radius:3px;
+      transition:background 0.2s, transform 0.15s;
+    }
+    .btn-wa:hover { background:#1fba59; transform:translateY(-1px); }
+    .btn-wa svg { width:16px; height:16px; fill:#fff; }
+
+    /* FINAL CTA */
+    .final {
+      background:var(--canopy);
+      text-align:center; padding:7rem 5vw;
+      position:relative; overflow:hidden;
+    }
+    .final::before {
+      content:'';
+      position:absolute; top:-100px; left:50%;
+      transform:translateX(-50%);
+      width:700px; height:700px;
+      background:radial-gradient(ellipse,rgba(46,125,168,0.18) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .final .sec-title { margin:0 auto 0.9rem; }
+    .final .sec-body { margin:0 auto 2.75rem; }
+    .btn-order {
+      display:inline-flex; align-items:center; gap:0.75rem;
+      background:var(--gold); color:var(--deep);
+      text-decoration:none; padding:1.15rem 3rem;
+      font-size:1.05rem; font-weight:600; border-radius:3px;
+      box-shadow:0 4px 32px rgba(212,168,67,0.28);
+      transition:background 0.2s, transform 0.15s, box-shadow 0.2s;
+      position:relative; z-index:1;
+    }
+    .btn-order:hover {
+      background:var(--gold-lt);
+      transform:translateY(-2px);
+      box-shadow:0 10px 44px rgba(212,168,67,0.4);
+    }
+    .btn-order svg { width:22px; height:22px; fill:var(--deep); }
+    .order-note {
+      margin-top:1.1rem; font-size:0.76rem;
+      color:rgba(184,220,240,0.5); letter-spacing:0.04em;
+      position:relative; z-index:1;
+    }
+
+    /* FOOTER */
+    footer {
+      background:var(--deep);
+      border-top:1px solid rgba(46,125,168,0.1);
+      padding:2rem 5vw;
+      display:flex; justify-content:space-between;
+      align-items:center; flex-wrap:wrap; gap:1rem;
+    }
+    .foot-logo { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--white); }
+    .foot-logo span { color:var(--blue-lt); }
+    footer p { font-size:0.75rem; color:var(--muted); }
+
+    /* RESPONSIVE */
+    @media(max-width:680px){
+      .rings { display:none; }
+      .hero h1 { font-size:2.3rem; }
+      .trust { gap:1.5rem; }
+      .feat-grid { grid-template-columns:1fr; }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .rings span { animation:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Cloud<span>y</span></div>
+  <a href="https://wa.me/8801648386514?text=Hi%20Cloudy!%20I%27d%20like%20to%20order%20a%20landing%20page." target="_blank" rel="noopener" class="nav-wa">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Order Now
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="rings">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <p class="hero-eyebrow">✦ Landing pages that actually sell</p>
+  <h1>Your business deserves a page that <em>makes people buy</em></h1>
+  <p class="hero-sub">
+    Cloudy builds <strong>stunning, conversion-focused landing pages</strong> for entrepreneurs, brands, and side hustles —
+    delivered in 48 hours, at a price that won't break the bank.
+  </p>
+  <a href="https://wa.me/8801648386514?text=Hi%20Cloudy!%20I%27d%20like%20to%20order%20a%20landing%20page." target="_blank" rel="noopener" class="hero-cta">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Get your page — message us now
+  </a>
+  <p class="hero-nudge">💬 Replies within 1 hour &nbsp;·&nbsp; No deposit to inquire &nbsp;·&nbsp; Free consultation</p>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="trust-item">
+    <div class="trust-num">150+</div>
+    <div class="trust-label">Pages Delivered</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-num">48h</div>
+    <div class="trust-label">Average Delivery</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-num">3×</div>
+    <div class="trust-label">Conversion Boost</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-num">98%</div>
+    <div class="trust-label">Happy Clients</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="sec sec-alt" id="how">
+  <p class="eyebrow">The process</p>
+  <h2 class="sec-title">From idea to live — in 3 simple steps</h2>
+  <p class="sec-body">No agency nonsense. No weeks of waiting. Just fast, clean, effective pages.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">Step 01</div>
+      <h3>Message us on WhatsApp</h3>
+      <p>Tell us about your business, your goal, and any design ideas. We'll send back a clear plan and quote the same day.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">Step 02</div>
+      <h3>We design & build it</h3>
+      <p>Our team crafts a fully custom, mobile-perfect landing page optimized to turn visitors into paying customers.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">Step 03</div>
+      <h3>You review & go live</h3>
+      <p>You get revisions until it's exactly right. Then we hand over the code — ready to publish anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+  <p class="eyebrow">What you get</p>
+  <h2 class="sec-title">Everything that makes visitors click "buy"</h2>
+  <p class="sec-body">No templates. Every page is built from scratch for your specific audience and offer.</p>
+  <div class="feat-grid">
+    <div class="feat">
+      <span class="feat-ico">✦</span>
+      <h3>100% Custom Design</h3>
+      <p>Built for your brand — not a generic template with your logo slapped on it.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-ico">⚡</span>
+      <h3>Delivered in 48 Hours</h3>
+      <p>Speed matters. Most pages are live within two business days of your brief.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-ico">📱</span>
+      <h3>Mobile-Perfect</h3>
+      <p>Flawless on every screen size — because most of your customers are on phones.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-ico">🎯</span>
+      <h3>Built to Convert</h3>
+      <p>Headlines, layouts, and CTAs chosen to push visitors toward a single action: buying from you.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-ico">🔍</span>
+      <h3>SEO Ready</h3>
+      <p>Fast load, clean code, proper meta tags — so Google sends people your way.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-ico">🛠</span>
+      <h3>Free Revisions</h3>
+      <p>We keep tweaking until you're genuinely thrilled. No extra charges for changes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec sec-alt">
+  <p class="eyebrow">What clients say</p>
+  <h2 class="sec-title">Real people, real results</h2>
+  <div class="testi-grid">
+    <div class="testi">
+      <p class="testi-q">"Cloudy built my page in two days. Sales started coming in the same week. Genuinely shocked at the quality for the price."</p>
+      <div class="testi-who">— Rafiul H., Online Store Owner</div>
+    </div>
+    <div class="testi">
+      <p class="testi-q">"I'd wasted money on three agencies before. Cloudy nailed it on the first try and the WhatsApp process was painless."</p>
+      <div class="testi-who">— Nadia K., Freelance Coach</div>
+    </div>
+    <div class="testi">
+      <p class="testi-q">"Sent a voice note describing my idea. Got back a complete page. If you're sleeping on Cloudy, you're leaving money on the table."</p>
+      <div class="testi-who">— Tasin M., Product Seller</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing">
+  <p class="eyebrow">Pricing</p>
+  <h2 class="sec-title">Honest prices. No hidden fees.</h2>
+  <p class="sec-body">Pick a plan and message us. Every plan comes with our satisfaction guarantee.</p>
+  <div class="price-grid">
+
+    <div class="plan">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>৳</sup>1,999 <span class="plan-was">৳4,999</span></div>
+      <p class="plan-desc">For personal projects, portfolios, and small businesses just getting started.</p>
+      <ul class="plan-list">
+        <li>1-page custom design</li>
+        <li>Mobile responsive</li>
+        <li>2 revision rounds</li>
+        <li>Delivered in 48h</li>
+        <li>Source code included</li>
+      </ul>
+      <a href="https://wa.me/8801648386514?text=Hi%20Cloudy!%20I%27m%20interested%20in%20the%20Starter%20plan%20(৳1%2C999)." target="_blank" rel="noopener" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+
+    <div class="plan hot">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price"><sup>৳</sup>3,999 <span class="plan-was">৳9,999</span></div>
+      <p class="plan-desc">For businesses that are serious about converting visitors into paying customers.</p>
+      <ul class="plan-list">
+        <li>Multi-section layout</li>
+        <li>Custom animations</li>
+        <li>Unlimited revisions</li>
+        <li>SEO meta setup</li>
+        <li>Delivered in 72h</li>
+        <li>Source code included</li>
+      </ul>
+      <a href="https://wa.me/8801648386514?text=Hi%20Cloudy!%20I%27m%20interested%20in%20the%20Growth%20plan%20(৳3%2C999)." target="_blank" rel="noopener" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+
+    <div class="plan">
+      <div class="plan-name">Premium</div>
+      <div class="plan-price"><sup>৳</sup>7,499 <span class="plan-was">৳17,999</span></div>
+      <p class="plan-desc">Full-scale pages for product launches, campaigns, and high-stakes offers.</p>
+      <ul class="plan-list">
+        <li>Everything in Growth</li>
+        <li>A/B copy variants</li>
+        <li>Analytics setup</li>
+        <li>Priority 24h support</li>
+        <li>Delivered in 5 days</li>
+        <li>Source code included</li>
+      </ul>
+      <a href="https://wa.me/8801648386514?text=Hi%20Cloudy!%20I%27m%20interested%20in%20the%20Premium%20plan%20(৳7%2C499)." target="_blank" rel="noopener" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <p class="eyebrow">Don't wait</p>
+  <h2 class="sec-title">Your competitors already have a landing page. Do you?</h2>
+  <p class="sec-body">Every day without a great landing page is revenue you're leaving behind. Message us right now — your page can be live by the weekend.</p>
+  <a
+    href="https://wa.me/8801648386514?text=Hi%20Cloudy!%20I%20want%20to%20order%20a%20landing%20page.%20Let%27s%20talk!"
+    target="_blank" rel="noopener"
+    class="btn-order"
+  >
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Order Now on WhatsApp
+  </a>
+  <p class="order-note">💬 Replies within 1 hour &nbsp;·&nbsp; Free consultation &nbsp;·&nbsp; No commitment to inquire</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Cloud<span>y</span></div>
+  <p>© 2026 Cloudy. All rights reserved.</p>
+  <p>Landing pages that actually work.</p>
+</footer>
+
+</body>
+</html>
